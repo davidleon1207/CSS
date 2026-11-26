@@ -1,15 +1,10 @@
-/* =====================================================
-   1. IMPORTACIÓN DE MÓDULOS
-   ===================================================== */
 @import url('css/tarjeta.css');
 @import url('css/botones.css');
 @import url('css/menu-lateral.css');
 @import url('css/header.css');
 @import url('css/footer.css');
 
-/* =====================================================
-   2. CUSTOM PROPERTIES Y BASE
-   ===================================================== */
+
 :root {
     --color-texto: #333333;
     --color-fondo-main: #f0f4f8;
@@ -37,18 +32,26 @@ body {
     margin: 0;
 }
 
-/* LAYOUT GLOBAL (Flexbox) */
 .app-layout {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    
+    grid-template-areas: 
+        "header header"
+        "sidebar contenido"
+        "footer footer";
+        
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: 250px 1fr;
+    
     min-height: 100vh;
+    gap: var(--espaciado-grande);
 }
 
-.main-wrapper {
-    display: flex;
-    flex: 1;
+main {
+    grid-area: contenido;
+    background-color: var(--color-fondo-main);
+    padding: var(--espaciado-caja);
 }
-
 main {
     background-color: var(--color-fondo-main); 
     padding: var(--espaciado-caja);

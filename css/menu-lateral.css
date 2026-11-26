@@ -1,14 +1,8 @@
 aside {
+    grid-area: sidebar;
     background-color: var(--color-fondo-aside); 
     padding: var(--espaciado-caja);
-    flex: 1; /* Le da 1 parte del ancho total al aside (menos que el main) */
-
-    /* Flexbox para Aside */
-    display: flex;
-    flex-direction: column;
-    gap: var(--espaciado-grande);
 }
-
 aside h2 {
     margin: 0;
 }

@@ -91,3 +91,15 @@ Antes, para separar los enlaces del menú, teníamos que usar `margin-right` en 
 
 **(3) ¿Cómo BEM, Custom Properties y Flexbox crearon una tarjeta resistente?**
 La tarjeta ahora es un contenedor `display: flex; flex-direction: column;` con `height: 100%`. Al darle `flex-grow: 1` a la descripción (`.card__body`), le decimos al navegador: *"si a esta tarjeta le sobra espacio vertical porque el título de al lado es más corto, dale todo ese espacio a la descripción"*. Esto empuja el botón de compra hacia abajo, logrando que, sin importar cuánto texto tenga cada producto, todos los botones queden milimétricamente alineados en la misma línea horizontal.
+
+## Hallazgos: Grid CSS Avanzado
+
+**(1) ¿Por qué usar `grid-template-areas` hace que el código sea más legible?**
+Porque funciona como un "mapa visual". En lugar de decirle al navegador "mueve esto a la columna 1 y fila 2", simplemente dibujamos el layout con texto (`"header header" "sidebar contenido"`). Cualquier persona que lea el CSS puede entender la estructura de la página en 3 líneas, sin necesidad de imaginarse los números de las líneas de la cuadrícula.
+
+**(2) ¿Qué magia matemática ocurre al combinar `auto-fit` con `minmax()`?**
+`minmax(280px, 1fr)` le dice al navegador: *"Haz que la tarjeta mida mínimo 280px, pero si sobra espacio, repártelo equitativamente (1fr)"*. Al usar `auto-fit`, el navegador calcula cuántas columnas de 280px caben en la pantalla actual. Si achicas la ventana, quita columnas automáticamente y las tarjetas bajan de fila, **sin necesidad de usar Media Queries**.
+
+**(3) ¿Cuál es la regla de oro moderna para decidir Grid o Flexbox?**
+**Grid es para la macro-arquitectura (2D) y Flexbox para micro-componentes (1D).** 
+Usamos Grid cuando necesitamos controlar filas *y* columnas al mismo tiempo (el layout de la página, la galería de productos). Usamos Flexbox cuando solo necesitamos alinear cosas en una sola dirección (los botones de un menú, alinear un icono con texto, o empujar un botón al fondo de la tarjeta).

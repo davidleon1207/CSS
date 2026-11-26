@@ -1,12 +1,6 @@
 footer {
+    grid-area: footer;
     background-color: var(--color-fondo-footer); 
-    color: var(--color-blanco);
-    padding: var(--espaciado-caja);
-
-    /* Flexbox para Footer */
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
 }
 
 footer ul {
@@ -20,4 +14,8 @@ footer ul {
 footer ul li a {
     color: var(--color-enlaces-footer);
     text-decoration: none;
+}
+
+footer p {
+    color: var(--color-blanco);
 }

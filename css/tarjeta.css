@@ -1,41 +1,25 @@
-/* =====================================================
-   1. CONTENEDOR PRINCIPAL (Título y Cuadrícula)
-   ===================================================== */
-section {
-    display: flex;
-    flex-direction: column; /* Apila el título arriba y la cuadrícula abajo */
-    gap: 20px; /* Separación entre el título y las tarjetas */
+.catalog {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--espaciado-grande);
+    margin-top: 20px;
 }
 
-/* Caja del Título */
-.catalog-title {
-    background-color: var(--color-blanco);
-    padding: var(--espaciado-medio);
-    border-left: 5px solid var(--color-primario);
-    color: var(--color-secundario);
-    margin: 0;
-    width: 100%;
+.card--estrella {
+    grid-column: span 2;
+    text-align: left; 
 }
 
-/* Contenedor exclusivo de las tarjetas */
-.catalog-grid {
-    display: flex;
-    flex-wrap: wrap; /* Permite que bajen a la siguiente línea */
-    gap: 20px; /* Separación uniforme entre tarjetas */
-    width: 100%;
-}
-
-/* =====================================================
-   2. TARJETA INDIVIDUAL (.card)
-   ===================================================== */
 .card {
     background-color: var(--color-blanco);
     padding: var(--espaciado-caja);
-    display: flex;
+    display: flex; 
     flex-direction: column;
+    align-items: flex-start;
+    height: 100%;
     
-    /* La magia del 2x2: Ocupa el 50% menos la mitad del gap */
-    width: calc(50% - 10px); 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    border-radius: 8px; 
     
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -44,20 +28,6 @@ section {
     transform: translateY(-8px);
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
     cursor: pointer;
-}
-
-/* =====================================================
-   3. ELEMENTOS DE LA TARJETA (BEM)
-   ===================================================== */
-.card__title::after {
-    content: "Oferta!";
-    background-color: var(--color-precio);
-    color: var(--color-blanco);
-    font-size: 12px;
-    padding: 3px 8px;
-    border-radius: 4px;
-    margin-left: 10px;
-    vertical-align: middle;
 }
 
 .card__image {
@@ -69,12 +39,12 @@ section {
     border-radius: 4px;
 }
 
-/* El resorte que empuja el botón hacia abajo */
 .card__body {
     flex-grow: 1; 
+    width: 100%;
 }
 
-/* Micro-flexbox para los precios */
+
 .card__price-wrapper {
     display: flex;
     justify-content: space-between;
