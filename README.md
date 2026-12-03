@@ -103,3 +103,14 @@ Porque funciona como un "mapa visual". En lugar de decirle al navegador "mueve e
 **(3) ¿Cuál es la regla de oro moderna para decidir Grid o Flexbox?**
 **Grid es para la macro-arquitectura (2D) y Flexbox para micro-componentes (1D).** 
 Usamos Grid cuando necesitamos controlar filas *y* columnas al mismo tiempo (el layout de la página, la galería de productos). Usamos Flexbox cuando solo necesitamos alinear cosas en una sola dirección (los botones de un menú, alinear un icono con texto, o empujar un botón al fondo de la tarjeta).
+
+## Hallazgos: Mobile First y Media Queries
+
+**(1) ¿Por qué la etiqueta viewport es la llave maestra del diseño responsivo?**
+Porque los celulares asumen que las páginas son de escritorio y las alejan (hacen zoom out) para que quepan, dejando todo minúsculo. Con `<meta name="viewport" content="width=device-width, initial-scale=1.0">` le decimos al dispositivo: *"Usa el ancho real de mi pantalla y no hagas zoom"*. Sin esto, las Media Queries no se activarían correctamente.
+
+**(2) Diferencia de rendimiento entre min-width (Mobile First) y max-width (Desktop First)**
+Con `max-width` (Desktop First), el celular descarga todos los estilos complejos de escritorio (Grid, imágenes grandes) y luego los sobrescribe con los de móvil, gastando CPU y red. Con `min-width` (Mobile First), el celular solo descarga los estilos básicos (una columna); los estilos de escritorio se cargan **solo si la pantalla supera los 768px**. Esto hace que la carga inicial en móviles sea mucho más rápida.
+
+**(3) ¿Cómo logran las Grid Areas reorganizar zonas sin mover el HTML?**
+Porque funcionan como un mapa. En el HTML, el `header`, `aside`, `main` y `footer` mantienen su orden lógico. Pero al cambiar el texto de `grid-template-areas` de `"header header" "sidebar contenido"` a `"header" "sidebar" "contenido"`, el navegador ubica visualmente las cajas en una sola columna sin que tengamos que mover ni una sola etiqueta física.

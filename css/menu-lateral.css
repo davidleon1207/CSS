@@ -20,7 +20,27 @@ aside ul li a {
     padding: 5px 10px;
     transition: background-color 0.3s ease, color 0.3s ease;
 }
+aside {
+    grid-area: sidebar;
+    background-color: var(--color-fondo-aside); 
+    padding: var(--espaciado-caja);
+    
+    /* ESTO PARA MÓVIL */
+    display: flex;
+    flex-direction: column;
+}
 
 aside ul li a::before { content: "• "; font-weight: bold; }
 aside ul li a:hover { background-color: var(--color-secundario); color: var(--color-blanco); }
 aside ul li a:focus { outline: 3px solid var(--color-secundario); outline-offset: 2px; }
+
+/* Ajustes de tipografía para móvil */
+aside h2 {
+    font-size: 1.2rem; /* Reducimos el título */
+    margin-bottom: 10px;
+}
+
+aside ul li a {
+    font-size: 0.9rem; /* Hacemos la letra un poco más pequeña */
+    padding: 3px 8px;  /* Reducimos el espacio entre filtros */
+}
